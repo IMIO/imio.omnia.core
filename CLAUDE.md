@@ -122,7 +122,7 @@ Each service authenticates independently via its own registry field (`core_auth_
 
 ## Environment variables
 
-Set via buildout `environment-vars` or shell. Synced to registry on startup via `IDatabaseOpenedWithRoot` subscriber (requires `SITE_ID`).
+Set via buildout `environment-vars` or shell. Written to the registry when the profile is installed (`post_install`) and on every startup via the `IDatabaseOpenedWithRoot` subscriber (requires `SITE_ID`). Both use `apply_env_to_registry`.
 
 | Env var | Registry field |
 |---------|---------------|
@@ -137,6 +137,11 @@ Set via buildout `environment-vars` or shell. Synced to registry on startup via 
 | `SSO_APPS_URL` | `oauth_token_url` |
 | `SSO_APPS_USER_USERNAME` | `oauth_username` |
 | `SSO_APPS_USER_PASSWORD` | `oauth_password` |
+| `OMNIA_MCP_URL` | `imio.omnia.assistant.browser.controlpanel.IOmniaAssistantSettings.mcp_url` |
+
+An `ENV_MAPPING` key without a dot is an `IOmniaCoreSettings` field; a dotted
+key is the full name of another package's record, skipped by
+`apply_env_to_registry` when that record doesn't exist (package not installed).
 
 The vocabulary-backed fields (`core_auth_type`, `openai_auth_type`,
 `oauth_grant_type`, `oauth_client_auth_method`) are deliberately *not* in

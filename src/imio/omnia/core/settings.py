@@ -25,8 +25,11 @@ logger = logging.getLogger(__name__)
 # The vocabulary-backed fields keep their schema defaults (oauth2 authentication,
 # password grant, client_secret_basic) so a typo in a deployment environment can
 # never persist a value the control panel would reject.
+# A key without a dot is an IOmniaCoreSettings field; a dotted key is the full
+# name of a record of another imio.omnia package, skipped when it isn't installed.
 ENV_MAPPING = {
     "core_api_url": "OMNIA_CORE_API_URL",
+    "imio.omnia.assistant.browser.controlpanel.IOmniaAssistantSettings.mcp_url": "OMNIA_MCP_URL",
     "openai_api_url": "OMNIA_OPENAI_API_URL",
     "openai_api_key": "OMNIA_OPENAI_API_KEY",
     "application_id": "OMNIA_APPLICATION_ID",
@@ -47,6 +50,14 @@ def get_setting(field, default=None):
 def set_setting(field, value):
     """Write a value to an IOmniaCoreSettings registry field."""
     api.portal.set_registry_record(f"{REGISTRY_PREFIX}.{field}", value)
+
+
+def get_mcp_url():
+    return get_setting("mcp_url", default="")
+
+
+def set_mcp_url(value):
+    set_setting("mcp_url", value)
 
 
 def get_core_api_url():
@@ -162,18 +173,38 @@ def _audit_logging_disabled(registry):
             registry[AUDIT_REGISTRY_RECORD] = True
 
 
+def env_values():
+    """Return the ENV_MAPPING fields whose environment variable is set."""
+    return {
+        name: os.environ[env_var]
+        for name, env_var in ENV_MAPPING.items()
+        if os.environ.get(env_var)
+    }
+
+
+def apply_env_to_registry(registry):
+    """Write the environment variable values into the registry.
+
+    Return True when at least one record changed.
+    """
+    changed = False
+    with _audit_logging_disabled(registry):
+        for name, value in env_values().items():
+            key = name if "." in name else f"{REGISTRY_PREFIX}.{name}"
+            if key in registry and registry[key] != value:
+                registry[key] = value
+                logger.info("Set %s from env var %s", key, ENV_MAPPING[name])
+                changed = True
+    return changed
+
+
 def sync_env_to_registry(event):
     """On database open, write environment variable values into the Plone registry."""
     site_id = os.environ.get("SITE_ID", "Plone")
     if not site_id:
         return
 
-    env_values = {
-        name: os.environ[env_var]
-        for name, env_var in ENV_MAPPING.items()
-        if os.environ.get(env_var)
-    }
-    if not env_values:
+    if not env_values():
         return
 
     db = event.database
@@ -190,15 +221,8 @@ def sync_env_to_registry(event):
             return
 
         setSite(site)
-        registry = site.portal_registry
-        changed = False
-        with _startup_request(), _audit_logging_disabled(registry):
-            for name, value in env_values.items():
-                key = f"{REGISTRY_PREFIX}.{name}"
-                if key in registry and registry[key] != value:
-                    registry[key] = value
-                    logger.info("Set %s from env var %s", key, ENV_MAPPING[name])
-                    changed = True
+        with _startup_request():
+            changed = apply_env_to_registry(site.portal_registry)
 
         if changed:
             transaction.commit()

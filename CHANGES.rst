@@ -5,6 +5,16 @@ Changelog
 1.4 (unreleased)
 ----------------
 
+- Fill the settings from the environment variables (``OMNIA_OPENAI_API_URL``,
+  ...) when the profile is installed, not only on Zope startup, so a new site
+  gets them without a restart.
+  [thomlamb]
+
+- Fill imio.omnia.assistant's MCP servers URL (``mcp_url``) from
+  ``OMNIA_MCP_URL``. ``ENV_MAPPING`` also takes the full name of a record of
+  another package, skipped when that package isn't installed.
+  [thomlamb]
+
 - Format the code with black.
   [boulch]
 

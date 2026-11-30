@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """Setup tests for this package."""
 
+import os
 import unittest
+from unittest.mock import patch
 
 from plone import api
 from plone.app.testing import logout
@@ -44,6 +46,16 @@ class TestSetup(unittest.TestCase):
     def test_product_installed(self):
         """Test if imio.omnia.core is installed."""
         self.assertTrue(self.installer.is_product_installed("imio.omnia.core"))
+
+    @patch.dict(os.environ, {"OMNIA_OPENAI_API_URL": "https://llm.example.com/v1"})
+    def test_install_fills_settings_from_environment(self):
+        from imio.omnia.core.settings import get_openai_api_url
+
+        setRoles(self.portal, TEST_USER_ID, ["Manager"])
+        api.portal.get_tool("portal_setup").runAllImportStepsFromProfile(
+            "profile-imio.omnia.core:default"
+        )
+        self.assertEqual(get_openai_api_url(), "https://llm.example.com/v1")
 
     def test_browserlayer(self):
         """Test that IImioOmniaCoreLayer is registered."""

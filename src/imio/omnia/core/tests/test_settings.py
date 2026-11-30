@@ -30,6 +30,7 @@ from imio.omnia.core.settings import set_openai_api_url
 from imio.omnia.core.settings import set_openai_auth_type
 from imio.omnia.core.settings import set_organization_id
 from imio.omnia.core.settings import set_setting
+from imio.omnia.core.settings import apply_env_to_registry
 from imio.omnia.core.settings import sync_env_to_registry
 from imio.omnia.core.settings import AUDIT_REGISTRY_RECORD
 from imio.omnia.core.testing import IMIO_OMNIA_CORE_INTEGRATION_TESTING
@@ -462,3 +463,46 @@ class TestSyncEnvToRegistry(unittest.TestCase):
         self.assertEqual(mock_set_site.call_args_list[0].args, (site,))
         self.assertEqual(mock_set_site.call_args_list[-1].args, (None,))
         self.assertTrue(connection.closed)
+
+
+class TestApplyEnvToRegistry(unittest.TestCase):
+    URL_KEY = "imio.omnia.IOmniaCoreSettings.openai_api_url"
+
+    @patch.dict(
+        os.environ, {"OMNIA_OPENAI_API_URL": "https://llm.example.com/v1"}, clear=True
+    )
+    def test_writes_changed_value(self):
+        registry = {self.URL_KEY: ""}
+        self.assertTrue(apply_env_to_registry(registry))
+        self.assertEqual(registry[self.URL_KEY], "https://llm.example.com/v1")
+
+    @patch.dict(
+        os.environ, {"OMNIA_OPENAI_API_URL": "https://llm.example.com/v1"}, clear=True
+    )
+    def test_returns_false_when_value_matches(self):
+        registry = {self.URL_KEY: "https://llm.example.com/v1"}
+        self.assertFalse(apply_env_to_registry(registry))
+
+    @patch.dict(
+        os.environ, {"OMNIA_OPENAI_API_URL": "https://llm.example.com/v1"}, clear=True
+    )
+    def test_ignores_missing_record(self):
+        registry = {}
+        self.assertFalse(apply_env_to_registry(registry))
+        self.assertEqual(registry, {})
+
+    MCP_URL_KEY = (
+        "imio.omnia.assistant.browser.controlpanel.IOmniaAssistantSettings.mcp_url"
+    )
+
+    @patch.dict(os.environ, {"OMNIA_MCP_URL": "https://mcp.example.com"}, clear=True)
+    def test_writes_the_assistant_mcp_url(self):
+        registry = {self.MCP_URL_KEY: None}
+        self.assertTrue(apply_env_to_registry(registry))
+        self.assertEqual(registry[self.MCP_URL_KEY], "https://mcp.example.com")
+
+    @patch.dict(os.environ, {"OMNIA_MCP_URL": "https://mcp.example.com"}, clear=True)
+    def test_ignores_mcp_url_without_the_assistant(self):
+        registry = {}
+        self.assertFalse(apply_env_to_registry(registry))
+        self.assertEqual(registry, {})

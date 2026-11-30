@@ -5,6 +5,9 @@ Changelog
 1.4 (unreleased)
 ----------------
 
+- Document the plone.meta tox environments in ``DEVELOP.rst``.
+  [boulch]
+
 - Declare the packages the code imports in ``setup.py``.
   [boulch]
 

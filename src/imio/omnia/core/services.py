@@ -36,7 +36,9 @@ def _upload_size(files):
     """
     if not files:
         return 0
-    values = files.values() if isinstance(files, dict) else [value for _name, value in files]
+    values = (
+        files.values() if isinstance(files, dict) else [value for _name, value in files]
+    )
     total = 0
     for value in values:
         content = value[1] if isinstance(value, tuple) else value
@@ -107,7 +109,9 @@ class BaseOmniaService:
             timeout = self.api_timeout
         payload = kwargs.get("json") or kwargs.get("data")
         # The audit log gets sizes only. It does not get the payload or the file names.
-        input_len = (len(str(payload)) if payload else 0) + _upload_size(kwargs.get("files"))
+        input_len = (len(str(payload)) if payload else 0) + _upload_size(
+            kwargs.get("files")
+        )
         start = time.monotonic()
         error_extra = ""
         current_exc = None

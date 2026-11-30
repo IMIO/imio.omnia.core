@@ -52,6 +52,16 @@ setup(
         "httpx2",
         "imio.helpers",
         "authlib>=1.7.2,<1.8",
+        "plone.app.contentmenu",
+        "plone.app.registry",
+        "plone.autoform",
+        "plone.protect",
+        "plone.registry",
+        "plone.z3cform",
+        "Products.CMFCore",
+        "Products.CMFPlone",
+        "Products.GenericSetup",
+        "Zope",
     ],
     extras_require={
         "fingerpointing": [
@@ -65,6 +75,8 @@ setup(
             "plone.testing>=5.0.0",
             "plone.app.contenttypes",
             "plone.app.robotframework[debug]",
+            "plone.browserlayer",
+            "plone.restapi",
         ],
     },
     entry_points="""

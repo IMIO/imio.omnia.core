@@ -5,6 +5,9 @@ Changelog
 1.4 (unreleased)
 ----------------
 
+- Declare the packages the code imports in ``setup.py``.
+  [boulch]
+
 - Apply the plone.meta pre-commit hooks (pyupgrade, isort, black, zpretty).
   Remove an unused import and fix a typo in the uninstall profile
   description.

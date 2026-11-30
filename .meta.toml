@@ -17,6 +17,12 @@ htmlcov/
 [pyproject]
 # projet: French sample text in README.rst and CLAUDE.md
 codespell_ignores = "projet"
+# collective.fingerpointing: optional, imported in a try/except ImportError
+# collective.z3cform.datagridfield: not imported here, but imio.omnia.tinymce
+#   uses it without declaring it
+# plone.app.dexterity: only loaded by testing.py, kept as install requirement
+# plone.app.contenttypes: not imported by the tests
+dependencies_ignores = "['collective.fingerpointing', 'collective.z3cform.datagridfield', 'plone.app.dexterity', 'plone.app.contenttypes']"
 # Development buildout and agent notes, not shipped in the sdist
 check_manifest_ignores = """
     "*.cfg",

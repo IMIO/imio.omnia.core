@@ -38,8 +38,8 @@ per-file-ignores =
 """
 
 [tox]
-test_matrix = {"6.2" = ["3.13", "3.12"], "6.1" = ["3.13", "3.12"]}
-constraints_files = {"6.2" = "https://dist.plone.org/release/6.2.3/constraints.txt", "6.1" = "https://dist.plone.org/release/6.1-latest/constraints.txt"}
+test_matrix = {"6.2" = ["3.13", "3.12"]}
+constraints_files = {"6.2" = "https://dist.plone.org/release/6.2.3/constraints.txt"}
 test_environment_variables = """
     TZ=UTC
 """

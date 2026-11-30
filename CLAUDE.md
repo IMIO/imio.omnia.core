@@ -47,7 +47,7 @@ From this package directory:
 
 ```bash
 tox -e test                     # Run tests against Plone 6.2
-tox -e py312-plone61            # One combination of the test matrix (also run in CI by test-matrix.yml)
+tox -e py312-plone62            # One combination of the test matrix (also run in CI by test-matrix.yml)
 tox -l                          # List all test environments
 ```
 

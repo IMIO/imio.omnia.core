@@ -5,6 +5,14 @@ Changelog
 1.4 (unreleased)
 ----------------
 
+- Drop Plone 6.1: the package supports Plone 6.2 and later. Remove the 6.1
+  classifier, the 6.1 test environments and ``test_plone61.cfg``.
+  ``buildout.cfg`` now extends ``test_plone62.cfg`` and ``requirements.txt``
+  takes the content of ``requirements-6.2.txt``. The 6.1 GitHub jobs also
+  failed: the Plone 6.1 constraints pin robotframework-browser 19.10.1, whose
+  Playwright does not support Ubuntu 26.04 (``ubuntu-latest``).
+  [boulch]
+
 - Run the plone.meta ``circular`` and ``coverage`` GitHub jobs on Python 3.12.
   The shared workflows run tox on Python 3.11, and the tox environments
   without a ``pyXY`` factor took that Python, which ``python_requires``

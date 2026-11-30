@@ -5,6 +5,14 @@ Changelog
 1.4 (unreleased)
 ----------------
 
+- Configure the package with plone.meta: generated ``tox.ini``, pre-commit
+  hooks, ``pyproject.toml`` and GitHub Actions workflows. The generated
+  ``test-matrix.yml`` (Plone 6.1 and 6.2, Python 3.12 and 3.13) replaces the
+  buildout-based ``plone-package-test-gha.yml`` workflow. Add the Python 3.13
+  and Development Status classifiers, declare the license as
+  ``GPL-2.0-only``.
+  [boulch]
+
 - Fill the settings from the environment variables (``OMNIA_OPENAI_API_URL``,
   ...) when the profile is installed, not only on Zope startup, so a new site
   gets them without a restart.

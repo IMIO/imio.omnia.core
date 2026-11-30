@@ -1,0 +1,44 @@
+# Generated from:
+# https://github.com/plone/meta/tree/2.x/src/plone/meta/default
+# See the inline comments on how to expand/tweak this configuration file
+[meta]
+template = "default"
+commit-id = "2.13.1"
+
+[gitignore]
+# devel/: mr.developer sources-dir of test_plone62.cfg
+# docs/plans/: working design notes, not part of the package docs
+extra_lines = """
+devel/
+docs/plans/
+htmlcov/
+"""
+
+[pyproject]
+# projet: French sample text in README.rst and CLAUDE.md
+codespell_ignores = "projet"
+# Development buildout and agent notes, not shipped in the sdist
+check_manifest_ignores = """
+    "*.cfg",
+    ".coveragerc",
+    "CLAUDE.md",
+"""
+
+[flake8]
+# docs/conf.py is the Sphinx stub: commented-out options and their imports
+extra_lines = """
+per-file-ignores =
+    docs/conf.py: E265,F401
+"""
+
+[tox]
+test_matrix = {"6.2" = ["3.13", "3.12"], "6.1" = ["3.13", "3.12"]}
+constraints_files = {"6.2" = "https://dist.plone.org/release/6.2.3/constraints.txt", "6.1" = "https://dist.plone.org/release/6.1-latest/constraints.txt"}
+test_environment_variables = """
+    TZ=UTC
+"""
+# imio.helpers 1.3.19 imports pkg_resources, which Plone 6.2 no longer ships:
+# test against its plone62 branch (as test_plone62.cfg does) until it is released.
+test_deps_additional = """
+    imio.helpers @ git+https://github.com/IMIO/imio.helpers.git@plone62
+"""

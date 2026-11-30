@@ -5,6 +5,9 @@ Changelog
 1.4 (unreleased)
 ----------------
 
+- Support Python 3.14: add its classifier and test Plone 6.2 on it.
+  [boulch]
+
 - Drop Plone 6.1: the package supports Plone 6.2 and later. Remove the 6.1
   classifier, the 6.1 test environments and ``test_plone61.cfg``.
   ``buildout.cfg`` now extends ``test_plone62.cfg`` and ``requirements.txt``

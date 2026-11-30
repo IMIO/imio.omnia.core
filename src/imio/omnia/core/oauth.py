@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """OAuth 2.0 client machinery for the Omnia APIs.
 
 This module is a port of authlib's synchronous httpx integration
@@ -12,11 +11,6 @@ Re-verify this port against authlib's httpx_client sources whenever the
 authlib pin moves, independent of httpx2 support.
 """
 
-import logging
-import threading
-import typing
-
-import httpx2
 from authlib.integrations.base_client import InvalidTokenError
 from authlib.integrations.base_client import MissingTokenError
 from authlib.integrations.base_client import OAuthError
@@ -24,12 +18,17 @@ from authlib.integrations.base_client import UnsupportedTokenTypeError
 from authlib.oauth2.auth import ClientAuth
 from authlib.oauth2.auth import TokenAuth
 from authlib.oauth2.client import OAuth2Client as _OAuth2Client
-from httpx2 import USE_CLIENT_DEFAULT
 from httpx2 import Auth
 from httpx2 import Request
 from httpx2 import Response
+from httpx2 import USE_CLIENT_DEFAULT
 from imio.omnia.core.settings import get_api_timeout
 from imio.omnia.core.settings import get_setting
+
+import httpx2
+import logging
+import threading
+import typing
 
 logger = logging.getLogger(__name__)
 

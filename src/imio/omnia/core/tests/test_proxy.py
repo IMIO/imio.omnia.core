@@ -1,29 +1,32 @@
-# -*- coding: utf-8 -*-
 """Tests for OmniaProxyView."""
-
-import json
-import unittest
-from unittest.mock import MagicMock, patch
-
-import httpx2
-from plone.app.testing import TEST_USER_ID, logout, setRoles
-from plone.protect.authenticator import createToken
-from zope.component import ComponentLookupError, getMultiAdapter
-from zope.interface import alsoProvides
-from zope.publisher.browser import TestRequest
 
 from imio.omnia.core import oauth
 from imio.omnia.core.browser.proxy import OmniaOpenAIProxyView
 from imio.omnia.core.browser.proxy import OmniaProxyView
 from imio.omnia.core.browser.proxy import SSEStreamIterator
 from imio.omnia.core.interfaces import IImioOmniaCoreLayer
-from imio.omnia.core.settings import get_enable_proxy, set_enable_proxy
+from imio.omnia.core.settings import get_enable_proxy
 from imio.omnia.core.settings import set_core_auth_type
-from imio.omnia.core.settings import set_openai_auth_type
 from imio.omnia.core.settings import set_enable_openai_proxy
+from imio.omnia.core.settings import set_enable_proxy
 from imio.omnia.core.settings import set_openai_api_url
+from imio.omnia.core.settings import set_openai_auth_type
 from imio.omnia.core.settings import set_setting
 from imio.omnia.core.testing import IMIO_OMNIA_CORE_INTEGRATION_TESTING
+from plone.app.testing import logout
+from plone.app.testing import setRoles
+from plone.app.testing import TEST_USER_ID
+from plone.protect.authenticator import createToken
+from unittest.mock import MagicMock
+from unittest.mock import patch
+from zope.component import ComponentLookupError
+from zope.component import getMultiAdapter
+from zope.interface import alsoProvides
+from zope.publisher.browser import TestRequest
+
+import httpx2
+import json
+import unittest
 
 
 class TestOmniaProxyView(unittest.TestCase):

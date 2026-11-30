@@ -1,29 +1,24 @@
+from imio.helpers.security import fplog
+from imio.omnia.core import oauth
+from imio.omnia.core.interfaces import IOmniaCoreAPIService
+from imio.omnia.core.interfaces import IOmniaOpenAIService
+from imio.omnia.core.interfaces import IOrganizationIDProvider
+from imio.omnia.core.settings import get_api_timeout
+from imio.omnia.core.settings import get_application_id
+from imio.omnia.core.settings import get_openai_api_key
+from imio.omnia.core.settings import get_openai_extra_headers
+from imio.omnia.core.settings import get_setting
+from urllib.parse import urlparse
+from zope.component import adapter
+from zope.component import getAdapter
+from zope.interface import implementer
+from zope.interface import Interface
+from zope.publisher.interfaces.browser import IBrowserRequest
+
+import httpx2
 import json
 import logging
 import time
-from urllib.parse import urlparse
-import httpx2
-
-from imio.helpers.security import fplog
-from zope.component import adapter
-from zope.component import getAdapter
-from zope.interface import Interface
-from zope.interface import implementer
-from zope.publisher.interfaces.browser import IBrowserRequest
-
-from imio.omnia.core import oauth
-from imio.omnia.core.interfaces import (
-    IOrganizationIDProvider,
-    IOmniaCoreAPIService,
-    IOmniaOpenAIService,
-)
-from imio.omnia.core.settings import (
-    get_api_timeout,
-    get_application_id,
-    get_openai_api_key,
-    get_openai_extra_headers,
-    get_setting,
-)
 
 logger = logging.getLogger(__name__)
 

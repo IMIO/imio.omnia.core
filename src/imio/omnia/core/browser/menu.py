@@ -1,11 +1,14 @@
-from plone.app.contentmenu.interfaces import IActionsMenu, IActionsSubMenuItem
+from imio.omnia.core import _
+from imio.omnia.core.interfaces import IOmniaActionsProvider
+from plone.app.contentmenu.interfaces import IActionsSubMenuItem
 from plone.protect.utils import addTokenToUrl
 from zope.browsermenu.interfaces import IBrowserMenu
-from zope.browsermenu.menu import BrowserMenu, BrowserSubMenuItem
-from zope.component import getMultiAdapter, getAllUtilitiesRegisteredFor, getUtility
+from zope.browsermenu.menu import BrowserMenu
+from zope.browsermenu.menu import BrowserSubMenuItem
+from zope.component import getAllUtilitiesRegisteredFor
+from zope.component import getMultiAdapter
+from zope.component import getUtility
 from zope.interface import implementer
-from imio.omnia.core.interfaces import IOmniaActionsProvider
-from imio.omnia.core import _
 
 
 class IOmniaActionsMenu(IBrowserMenu):

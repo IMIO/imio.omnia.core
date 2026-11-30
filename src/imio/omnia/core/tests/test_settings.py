@@ -1,14 +1,5 @@
-# -*- coding: utf-8 -*-
-import os
-import unittest
-from types import SimpleNamespace
-from unittest.mock import MagicMock
-from unittest.mock import PropertyMock
-from unittest.mock import patch
-
-from plone.app.testing import setRoles
-from plone.app.testing import TEST_USER_ID
-
+from imio.omnia.core.settings import apply_env_to_registry
+from imio.omnia.core.settings import AUDIT_REGISTRY_RECORD
 from imio.omnia.core.settings import get_application_id
 from imio.omnia.core.settings import get_core_api_url
 from imio.omnia.core.settings import get_core_auth_type
@@ -30,11 +21,18 @@ from imio.omnia.core.settings import set_openai_api_url
 from imio.omnia.core.settings import set_openai_auth_type
 from imio.omnia.core.settings import set_organization_id
 from imio.omnia.core.settings import set_setting
-from imio.omnia.core.settings import apply_env_to_registry
 from imio.omnia.core.settings import sync_env_to_registry
-from imio.omnia.core.settings import AUDIT_REGISTRY_RECORD
 from imio.omnia.core.testing import IMIO_OMNIA_CORE_INTEGRATION_TESTING
+from plone.app.testing import setRoles
+from plone.app.testing import TEST_USER_ID
+from types import SimpleNamespace
+from unittest.mock import MagicMock
+from unittest.mock import patch
+from unittest.mock import PropertyMock
 from zope.globalrequest import getRequest
+
+import os
+import unittest
 
 
 class DummyConnection:

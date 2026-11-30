@@ -1,13 +1,11 @@
-# -*- coding: utf-8 -*-
+from imio.omnia.core.settings import apply_env_to_registry
 from plone import api
 from Products.CMFPlone.interfaces import INonInstallable
 from zope.interface import implementer
 
-from imio.omnia.core.settings import apply_env_to_registry
-
 
 @implementer(INonInstallable)
-class HiddenProfiles(object):
+class HiddenProfiles:
 
     def getNonInstallableProfiles(self):
         """Hide uninstall profile from site-creation and quickinstaller."""

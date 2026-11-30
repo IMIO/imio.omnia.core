@@ -1,12 +1,10 @@
-# -*- coding: utf-8 -*-
 """GenericSetup upgrade steps."""
 
-import logging
-
+from imio.omnia.core import REGISTRY_PREFIX
 from plone.registry.interfaces import IRegistry
 from zope.component import getUtility
 
-from imio.omnia.core import REGISTRY_PREFIX
+import logging
 
 logger = logging.getLogger(__name__)
 

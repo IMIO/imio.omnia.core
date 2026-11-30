@@ -1,12 +1,3 @@
-# -*- coding: utf-8 -*-
-import unittest
-from unittest.mock import MagicMock
-from unittest.mock import patch
-
-import httpx2
-from plone.app.testing import setRoles
-from plone.app.testing import TEST_USER_ID
-
 from imio.omnia.core import oauth
 from imio.omnia.core.services import OmniaCoreAPIService
 from imio.omnia.core.services import OmniaOpenAIService
@@ -17,6 +8,13 @@ from imio.omnia.core.settings import set_openai_auth_type
 from imio.omnia.core.settings import set_organization_id
 from imio.omnia.core.settings import set_setting
 from imio.omnia.core.testing import IMIO_OMNIA_CORE_INTEGRATION_TESTING
+from plone.app.testing import setRoles
+from plone.app.testing import TEST_USER_ID
+from unittest.mock import MagicMock
+from unittest.mock import patch
+
+import httpx2
+import unittest
 
 
 class TestServiceHeadersAndTransport(unittest.TestCase):
@@ -122,7 +120,7 @@ class TestServiceHeadersAndTransport(unittest.TestCase):
         )
         action, details = mock_fplog.call_args[0]
         self.assertEqual(action, "omnia.improve-text")
-        self.assertIn("input_len={}".format(len(str(payload))), details)
+        self.assertIn(f"input_len={len(str(payload))}", details)
         self.assertIn("duration_ms=", details)
 
     @patch("imio.omnia.core.services.logger.warning")

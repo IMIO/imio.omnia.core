@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Installer for the imio.omnia.core package."""
 
 from setuptools import setup

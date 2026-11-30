@@ -1,16 +1,14 @@
-# -*- coding: utf-8 -*-
-import time
-import unittest
-from unittest.mock import patch
-
-import httpx2
-from plone.app.testing import setRoles
-from plone.app.testing import TEST_USER_ID
-
 from imio.omnia.core import oauth
 from imio.omnia.core.oauth import OAuth2Client
 from imio.omnia.core.settings import set_setting
 from imio.omnia.core.testing import IMIO_OMNIA_CORE_INTEGRATION_TESTING
+from plone.app.testing import setRoles
+from plone.app.testing import TEST_USER_ID
+from unittest.mock import patch
+
+import httpx2
+import time
+import unittest
 
 TOKEN_URL = "https://kc.example/realms/sso-apps/protocol/openid-connect/token"
 

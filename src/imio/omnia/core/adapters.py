@@ -1,8 +1,8 @@
-from zope.component import adapter
-from zope.interface import Interface, implementer
-
 from imio.omnia.core.interfaces import IOrganizationIDProvider
 from imio.omnia.core.settings import get_organization_id
+from zope.component import adapter
+from zope.interface import implementer
+from zope.interface import Interface
 
 
 @adapter(Interface)

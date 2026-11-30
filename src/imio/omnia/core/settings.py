@@ -1,16 +1,15 @@
-import logging
-import os
 from contextlib import contextmanager
+from imio.omnia.core import REGISTRY_PREFIX
 from io import BytesIO
-
-import transaction
 from plone import api
 from zope.component.hooks import setSite
 from zope.globalrequest import setRequest
 from ZPublisher.HTTPRequest import HTTPRequest
 from ZPublisher.HTTPResponse import HTTPResponse
 
-from imio.omnia.core import REGISTRY_PREFIX
+import logging
+import os
+import transaction
 
 try:
     from collective.fingerpointing.interfaces import IFingerPointingSettings

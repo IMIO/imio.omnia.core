@@ -5,6 +5,11 @@ Changelog
 1.4 (unreleased)
 ----------------
 
+- Apply the plone.meta pre-commit hooks (pyupgrade, isort, black, zpretty).
+  Remove an unused import and fix a typo in the uninstall profile
+  description.
+  [boulch]
+
 - Configure the package with plone.meta: generated ``tox.ini``, pre-commit
   hooks, ``pyproject.toml`` and GitHub Actions workflows. The generated
   ``test-matrix.yml`` (Plone 6.1 and 6.2, Python 3.12 and 3.13) replaces the

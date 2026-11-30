@@ -1,22 +1,4 @@
-# -*- coding: utf-8 -*-
-import json
-import logging
-from urllib.parse import urlparse
-
-import httpx2
 from httpx2 import USE_CLIENT_DEFAULT
-from plone import api
-from plone.protect.authenticator import check as check_csrf
-from plone.protect.interfaces import IDisableCSRFProtection
-from Products.Five import BrowserView
-from zExceptions import Forbidden
-from zope.component import getMultiAdapter
-from ZPublisher.Iterators import IUnboundStreamIterator
-from zope.i18n import translate
-from zope.interface import alsoProvides
-from zope.interface import implementer
-from zope.publisher.interfaces import IPublishTraverse
-
 from imio.omnia.core import _
 from imio.omnia.core import oauth
 from imio.omnia.core.interfaces import IOmniaOpenAIService
@@ -24,6 +6,22 @@ from imio.omnia.core.services import IOmniaCoreAPIService
 from imio.omnia.core.settings import get_enable_openai_proxy
 from imio.omnia.core.settings import get_enable_proxy
 from imio.omnia.core.settings import get_openai_api_url
+from plone import api
+from plone.protect.authenticator import check as check_csrf
+from plone.protect.interfaces import IDisableCSRFProtection
+from Products.Five import BrowserView
+from urllib.parse import urlparse
+from zExceptions import Forbidden
+from zope.component import getMultiAdapter
+from zope.i18n import translate
+from zope.interface import alsoProvides
+from zope.interface import implementer
+from zope.publisher.interfaces import IPublishTraverse
+from ZPublisher.Iterators import IUnboundStreamIterator
+
+import httpx2
+import json
+import logging
 
 logger = logging.getLogger(__name__)
 
@@ -131,7 +129,7 @@ class SSEStreamIterator:
             if not self._error_sent:
                 self._error_sent = True
                 error_msg = json.dumps({"error": str(exc)})
-                return f"data: {error_msg}\n\n".encode("utf-8")
+                return f"data: {error_msg}\n\n".encode()
             raise StopIteration
 
     def _close(self):

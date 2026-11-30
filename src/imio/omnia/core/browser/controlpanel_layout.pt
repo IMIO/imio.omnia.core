@@ -3,53 +3,64 @@
       xmlns:metal="http://xml.zope.org/namespaces/metal"
       xmlns:tal="http://xml.zope.org/namespaces/tal"
       lang="en"
-   metal:use-macro="context/@@prefs_main_template/macros/master"
+      metal:use-macro="context/@@prefs_main_template/macros/master"
       xml:lang="en"
-   i18n:domain="imio.omnia.core"
+      i18n:domain="imio.omnia.core"
 >
 
-<body
-  tal:define="
-    icons python:context.restrictedTraverse('@@iconresolver');
-    "
->
-<tal:main metal:fill-slot="prefs_configlet_main">
+  <body tal:define="
+          icons python:context.restrictedTraverse('@@iconresolver');
+        ">
+    <tal:main metal:fill-slot="prefs_configlet_main">
 
-  <header>
+      <header>
 
-    <h1 tal:content="view/label">View Title</h1>
-    <p class="lead"
-       tal:condition="view/description | nothing"
-       tal:content="structure view/description"
-    >View Description</p>
-  </header>
+        <h1 tal:content="view/label">View Title</h1>
+        <p class="lead"
+           tal:condition="view/description | nothing"
+           tal:content="structure view/description"
+        >View Description</p>
+      </header>
 
-  <div metal:use-macro="context/@@global_statusmessage/macros/portal_message">
+      <div metal:use-macro="context/@@global_statusmessage/macros/portal_message">
     Portal status message
-  </div>
+      </div>
 
-  <div id="content-core">
-    <ul class="nav nav-tabs">
-      <li class="nav-item" tal:repeat="tab view/tabs">
-        <a class="nav-link ${python:tab['id'] == view.active_tab['id'] and 'active' or ''}"
-           tal:attributes="href tab/url;
-            id string:tabs-${tab/id}
-          ">
-          <img tal:replace="structure python:icons.tag(tab['icon'])" />
-          <tal:title i18n:translate="" tal:content="tab/title" />
-        </a>
-      </li>
-    </ul>
-    <div id="layout-contents" class="mt-3">
-      <span tal:replace="structure view/contents"></span>
-    </div>
-  </div>
+      <div id="content-core">
+        <ul class="nav nav-tabs">
+          <li class="nav-item"
+              tal:repeat="tab view/tabs"
+          >
+            <a class="nav-link ${python:tab['id'] == view.active_tab['id'] and 'active' or ''}"
+               tal:attributes="
+                 href tab/url;
+                 id string:tabs-${tab/id};
+               "
+            >
+              <img tal:replace="structure python:icons.tag(tab['icon'])" />
+              <tal:title tal:content="tab/title"
+                         i18n:translate=""
+              />
+            </a>
+          </li>
+        </ul>
+        <div class="mt-3"
+             id="layout-contents"
+        >
+          <span tal:replace="structure view/contents"></span>
+        </div>
+      </div>
 
-  <script defer
-          tal:define="portal_state context/@@plone_portal_state"
-          tal:attributes="src string:${portal_state/portal_url}/++plone++imio.omnia.core/omnia-controlpanel.js">
-  </script>
+      <script defer=""
+              tal:define="
+                portal_state context/@@plone_portal_state;
+              "
+              tal:attributes="
+                src string:${portal_state/portal_url}/++plone++imio.omnia.core/omnia-controlpanel.js;
+              "
+      >
+      </script>
 
-</tal:main>
-</body>
+    </tal:main>
+  </body>
 </html>

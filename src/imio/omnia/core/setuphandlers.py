@@ -1,10 +1,11 @@
-# -*- coding: utf-8 -*-
+from imio.omnia.core.settings import apply_env_to_registry
+from plone import api
 from Products.CMFPlone.interfaces import INonInstallable
 from zope.interface import implementer
 
 
 @implementer(INonInstallable)
-class HiddenProfiles(object):
+class HiddenProfiles:
 
     def getNonInstallableProfiles(self):
         """Hide uninstall profile from site-creation and quickinstaller."""
@@ -18,8 +19,8 @@ class HiddenProfiles(object):
 
 
 def post_install(context):
-    """Post install script"""
-    # Do something at the end of the installation of this package.
+    """Fill the settings from the environment variables, as on startup."""
+    apply_env_to_registry(api.portal.get_tool("portal_registry"))
 
 
 def uninstall(context):

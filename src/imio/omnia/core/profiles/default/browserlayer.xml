@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <layers>
-  <layer
-      name="imio.omnia.core"
-      interface="imio.omnia.core.interfaces.IImioOmniaCoreLayer"
-      />
+  <layer interface="imio.omnia.core.interfaces.IImioOmniaCoreLayer"
+         name="imio.omnia.core"
+  />
 </layers>

@@ -1,0 +1,60 @@
+# Generated from:
+# https://github.com/plone/meta/tree/2.x/src/plone/meta/default
+# See the inline comments on how to expand/tweak this configuration file
+[meta]
+template = "default"
+commit-id = "2.13.1"
+
+[gitignore]
+# devel/: mr.developer sources-dir of test_plone62.cfg
+# docs/plans/: working design notes, not part of the package docs
+extra_lines = """
+devel/
+docs/plans/
+htmlcov/
+"""
+
+[pyproject]
+# projet: French sample text in README.rst and CLAUDE.md
+codespell_ignores = "projet"
+# collective.fingerpointing: optional, imported in a try/except ImportError
+# collective.z3cform.datagridfield: not imported here, but imio.omnia.tinymce
+#   uses it without declaring it
+# plone.app.dexterity: only loaded by testing.py, kept as install requirement
+# plone.app.contenttypes: not imported by the tests
+dependencies_ignores = "['collective.fingerpointing', 'collective.z3cform.datagridfield', 'plone.app.dexterity', 'plone.app.contenttypes']"
+# Development buildout and agent notes, not shipped in the sdist
+check_manifest_ignores = """
+    "*.cfg",
+    ".coveragerc",
+    "CLAUDE.md",
+"""
+
+[flake8]
+# docs/conf.py is the Sphinx stub: commented-out options and their imports
+extra_lines = """
+per-file-ignores =
+    docs/conf.py: E265,F401
+"""
+
+[tox]
+test_matrix = {"6.2" = ["3.14", "3.13", "3.12"]}
+constraints_files = {"6.2" = "https://dist.plone.org/release/6.2.3/constraints.txt"}
+test_environment_variables = """
+    TZ=UTC
+"""
+# imio.helpers 1.3.19 imports pkg_resources, which Plone 6.2 no longer ships:
+# test against its plone62 branch (as test_plone62.cfg does) until it is released.
+test_deps_additional = """
+    imio.helpers @ git+https://github.com/IMIO/imio.helpers.git@plone62
+"""
+# plone/meta's shared workflows (circular, coverage...) run tox on Python 3.11,
+# and the tox environments without a pyXY factor take tox's own Python, which
+# python_requires (>=3.12) refuses: give them 3.12. The pyXY-ploneXY
+# environments keep the Python their factor gives.
+config_lines = """
+ignore_base_python_conflict = true
+"""
+testenv_options = """
+base_python = python3.12
+"""

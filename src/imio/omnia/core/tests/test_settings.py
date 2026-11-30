@@ -1,14 +1,5 @@
-# -*- coding: utf-8 -*-
-import os
-import unittest
-from types import SimpleNamespace
-from unittest.mock import MagicMock
-from unittest.mock import PropertyMock
-from unittest.mock import patch
-
-from plone.app.testing import setRoles
-from plone.app.testing import TEST_USER_ID
-
+from imio.omnia.core.settings import apply_env_to_registry
+from imio.omnia.core.settings import AUDIT_REGISTRY_RECORD
 from imio.omnia.core.settings import get_application_id
 from imio.omnia.core.settings import get_core_api_url
 from imio.omnia.core.settings import get_core_auth_type
@@ -31,9 +22,17 @@ from imio.omnia.core.settings import set_openai_auth_type
 from imio.omnia.core.settings import set_organization_id
 from imio.omnia.core.settings import set_setting
 from imio.omnia.core.settings import sync_env_to_registry
-from imio.omnia.core.settings import AUDIT_REGISTRY_RECORD
 from imio.omnia.core.testing import IMIO_OMNIA_CORE_INTEGRATION_TESTING
+from plone.app.testing import setRoles
+from plone.app.testing import TEST_USER_ID
+from types import SimpleNamespace
+from unittest.mock import MagicMock
+from unittest.mock import patch
+from unittest.mock import PropertyMock
 from zope.globalrequest import getRequest
+
+import os
+import unittest
 
 
 class DummyConnection:
@@ -170,7 +169,10 @@ class TestSettingsAccessors(unittest.TestCase):
             ("oauth_grant_type", "client_credentials"),
             ("oauth_client_id", "imio-apps-deliberationsbe"),
             ("oauth_client_secret", "s3cr3t"),
-            ("oauth_token_url", "https://kc.example/realms/sso-apps/protocol/openid-connect/token"),
+            (
+                "oauth_token_url",
+                "https://kc.example/realms/sso-apps/protocol/openid-connect/token",
+            ),
             ("oauth_scope", "profile"),
             ("oauth_client_auth_method", "client_secret_post"),
             ("oauth_username", "svc-account"),
@@ -328,7 +330,9 @@ class TestSyncEnvToRegistry(unittest.TestCase):
         },
         clear=True,
     )
-    def test_sync_env_to_registry_syncs_oauth_credentials(self, mock_commit, mock_set_site):
+    def test_sync_env_to_registry_syncs_oauth_credentials(
+        self, mock_commit, mock_set_site
+    ):
         prefix = "imio.omnia.IOmniaCoreSettings"
         registry = {
             f"{prefix}.oauth_client_id": "",
@@ -344,7 +348,9 @@ class TestSyncEnvToRegistry(unittest.TestCase):
 
         self.assertEqual(registry[f"{prefix}.oauth_client_id"], "my-client")
         self.assertEqual(registry[f"{prefix}.oauth_client_secret"], "my-secret")
-        self.assertEqual(registry[f"{prefix}.oauth_token_url"], "https://kc.example/token")
+        self.assertEqual(
+            registry[f"{prefix}.oauth_token_url"], "https://kc.example/token"
+        )
         self.assertEqual(registry[f"{prefix}.oauth_username"], "svc")
         self.assertEqual(registry[f"{prefix}.oauth_password"], "pw")
         mock_commit.assert_called_once()
@@ -357,12 +363,16 @@ class TestSyncEnvToRegistry(unittest.TestCase):
         {"SITE_ID": "Plone", "SSO_APPS_CLIENT_SECRET": "s3cret"},
         clear=True,
     )
-    def test_sync_env_to_registry_silences_audit_logging(self, mock_commit, mock_set_site):
+    def test_sync_env_to_registry_silences_audit_logging(
+        self, mock_commit, mock_set_site
+    ):
         """Credentials must not reach the fingerpointing audit log."""
         key = "imio.omnia.IOmniaCoreSettings.oauth_client_secret"
         registry = RecordingRegistry({AUDIT_REGISTRY_RECORD: True, key: ""})
         site = DummySite(registry)
-        event, _connection, _database = self._event_for({"Application": {"Plone": site}})
+        event, _connection, _database = self._event_for(
+            {"Application": {"Plone": site}}
+        )
 
         sync_env_to_registry(event)
 
@@ -390,7 +400,9 @@ class TestSyncEnvToRegistry(unittest.TestCase):
         },
         clear=True,
     )
-    def test_sync_env_to_registry_ignores_vocabulary_fields(self, mock_commit, mock_set_site):
+    def test_sync_env_to_registry_ignores_vocabulary_fields(
+        self, mock_commit, mock_set_site
+    ):
         """Vocabulary-backed fields are not env-configurable, so typos can't be persisted."""
         prefix = "imio.omnia.IOmniaCoreSettings"
         registry = {
@@ -401,17 +413,20 @@ class TestSyncEnvToRegistry(unittest.TestCase):
             f"{prefix}.oauth_scope": "",
         }
         site = DummySite(registry)
-        event, connection, _database = self._event_for({"Application": {"Plone": site}})
+        event, _connection, database = self._event_for({"Application": {"Plone": site}})
 
         sync_env_to_registry(event)
 
         self.assertEqual(registry[f"{prefix}.core_auth_type"], "oauth2")
         self.assertEqual(registry[f"{prefix}.openai_auth_type"], "oauth2")
         self.assertEqual(registry[f"{prefix}.oauth_grant_type"], "password")
-        self.assertEqual(registry[f"{prefix}.oauth_client_auth_method"], "client_secret_basic")
+        self.assertEqual(
+            registry[f"{prefix}.oauth_client_auth_method"], "client_secret_basic"
+        )
         self.assertEqual(registry[f"{prefix}.oauth_scope"], "")
         mock_commit.assert_not_called()
-        self.assertTrue(connection.closed)
+        # None of these env vars is synced: the database is never opened
+        self.assertEqual(database.open_calls, 0)
 
     @patch("imio.omnia.core.settings.logger.exception")
     @patch("imio.omnia.core.settings.transaction.abort")
@@ -435,7 +450,9 @@ class TestSyncEnvToRegistry(unittest.TestCase):
             new_callable=PropertyMock,
             side_effect=RuntimeError("broken registry"),
         ):
-            event, connection, _database = self._event_for({"Application": {"Plone": site}})
+            event, connection, _database = self._event_for(
+                {"Application": {"Plone": site}}
+            )
 
             sync_env_to_registry(event)
 
@@ -444,3 +461,46 @@ class TestSyncEnvToRegistry(unittest.TestCase):
         self.assertEqual(mock_set_site.call_args_list[0].args, (site,))
         self.assertEqual(mock_set_site.call_args_list[-1].args, (None,))
         self.assertTrue(connection.closed)
+
+
+class TestApplyEnvToRegistry(unittest.TestCase):
+    URL_KEY = "imio.omnia.IOmniaCoreSettings.openai_api_url"
+
+    @patch.dict(
+        os.environ, {"OMNIA_OPENAI_API_URL": "https://llm.example.com/v1"}, clear=True
+    )
+    def test_writes_changed_value(self):
+        registry = {self.URL_KEY: ""}
+        self.assertTrue(apply_env_to_registry(registry))
+        self.assertEqual(registry[self.URL_KEY], "https://llm.example.com/v1")
+
+    @patch.dict(
+        os.environ, {"OMNIA_OPENAI_API_URL": "https://llm.example.com/v1"}, clear=True
+    )
+    def test_returns_false_when_value_matches(self):
+        registry = {self.URL_KEY: "https://llm.example.com/v1"}
+        self.assertFalse(apply_env_to_registry(registry))
+
+    @patch.dict(
+        os.environ, {"OMNIA_OPENAI_API_URL": "https://llm.example.com/v1"}, clear=True
+    )
+    def test_ignores_missing_record(self):
+        registry = {}
+        self.assertFalse(apply_env_to_registry(registry))
+        self.assertEqual(registry, {})
+
+    MCP_URL_KEY = (
+        "imio.omnia.assistant.browser.controlpanel.IOmniaAssistantSettings.mcp_url"
+    )
+
+    @patch.dict(os.environ, {"OMNIA_MCP_URL": "https://mcp.example.com"}, clear=True)
+    def test_writes_the_assistant_mcp_url(self):
+        registry = {self.MCP_URL_KEY: None}
+        self.assertTrue(apply_env_to_registry(registry))
+        self.assertEqual(registry[self.MCP_URL_KEY], "https://mcp.example.com")
+
+    @patch.dict(os.environ, {"OMNIA_MCP_URL": "https://mcp.example.com"}, clear=True)
+    def test_ignores_mcp_url_without_the_assistant(self):
+        registry = {}
+        self.assertFalse(apply_env_to_registry(registry))
+        self.assertEqual(registry, {})

@@ -98,7 +98,8 @@ Environment variables
 ---------------------
 
 Settings can also be driven by environment variables. They are synced to the
-Plone registry on Zope startup (requires ``SITE_ID`` to locate the Plone
+Plone registry when the ``imio.omnia.core`` profile is installed and on every
+Zope startup (the startup sync requires ``SITE_ID`` to locate the Plone
 site):
 
 ===========================  ==================================================
@@ -115,7 +116,12 @@ Variable                     Registry field
 ``SSO_APPS_URL``             ``oauth_token_url``
 ``SSO_APPS_USER_USERNAME``   ``oauth_username``
 ``SSO_APPS_USER_PASSWORD``   ``oauth_password``
+``OMNIA_MCP_URL``            ``mcp_url`` of imio.omnia.assistant
 ===========================  ==================================================
+
+``OMNIA_MCP_URL`` fills a record of imio.omnia.assistant: the sync skips it
+when the assistant isn't installed. Installing the assistant doesn't run the
+sync, so a new site gets the value on the next Zope startup.
 
 Set them in ``buildout.cfg`` under ``[instance] environment-vars`` or export
 them in your shell before starting Plone.

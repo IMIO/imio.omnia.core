@@ -1,22 +1,4 @@
-# -*- coding: utf-8 -*-
-import json
-import logging
-from urllib.parse import urlparse
-
-import httpx2
 from httpx2 import USE_CLIENT_DEFAULT
-from plone import api
-from plone.protect.authenticator import check as check_csrf
-from plone.protect.interfaces import IDisableCSRFProtection
-from Products.Five import BrowserView
-from zExceptions import Forbidden
-from zope.component import getMultiAdapter
-from ZPublisher.Iterators import IUnboundStreamIterator
-from zope.i18n import translate
-from zope.interface import alsoProvides
-from zope.interface import implementer
-from zope.publisher.interfaces import IPublishTraverse
-
 from imio.omnia.core import _
 from imio.omnia.core import oauth
 from imio.omnia.core.interfaces import IOmniaOpenAIService
@@ -24,7 +6,22 @@ from imio.omnia.core.services import IOmniaCoreAPIService
 from imio.omnia.core.settings import get_enable_openai_proxy
 from imio.omnia.core.settings import get_enable_proxy
 from imio.omnia.core.settings import get_openai_api_url
+from plone import api
+from plone.protect.authenticator import check as check_csrf
+from plone.protect.interfaces import IDisableCSRFProtection
+from Products.Five import BrowserView
+from urllib.parse import urlparse
+from zExceptions import Forbidden
+from zope.component import getMultiAdapter
+from zope.i18n import translate
+from zope.interface import alsoProvides
+from zope.interface import implementer
+from zope.publisher.interfaces import IPublishTraverse
+from ZPublisher.Iterators import IUnboundStreamIterator
 
+import httpx2
+import json
+import logging
 
 logger = logging.getLogger(__name__)
 
@@ -71,9 +68,7 @@ class OmniaProxyView(BrowserView):
             self.request.response.setStatus(400)
             return json.dumps({"error": "Invalid JSON body"})
 
-        service = getMultiAdapter(
-            (self.context, self.request), IOmniaCoreAPIService
-        )
+        service = getMultiAdapter((self.context, self.request), IOmniaCoreAPIService)
 
         try:
             result = service.post_json(path, payload=body)
@@ -81,10 +76,15 @@ class OmniaProxyView(BrowserView):
             self.request.response.setStatus(exc.response.status_code)
             return json.dumps({"error": str(exc)})
         except httpx2.TimeoutException:
-            self.request.response.setStatus(504, reason=translate(
-                _("The Omnia API is not responding. Try a smaller context or try again later."),
-                context=self.request
-            ))
+            self.request.response.setStatus(
+                504,
+                reason=translate(
+                    _(
+                        "The Omnia API is not responding. Try a smaller context or try again later."
+                    ),
+                    context=self.request,
+                ),
+            )
             return json.dumps({"error": "Upstream API timeout"})
         except Exception:
             logger.exception("Omnia proxy error")
@@ -129,7 +129,7 @@ class SSEStreamIterator:
             if not self._error_sent:
                 self._error_sent = True
                 error_msg = json.dumps({"error": str(exc)})
-                return f"data: {error_msg}\n\n".encode("utf-8")
+                return f"data: {error_msg}\n\n".encode()
             raise StopIteration
 
     def _close(self):
@@ -229,9 +229,7 @@ class OmniaOpenAIProxyView(BrowserView):
         url = f"{openai_url.rstrip('/')}{path}"
         is_streaming = body.get("stream", False)
 
-        service = getMultiAdapter(
-            (self.context, self.request), IOmniaOpenAIService
-        )
+        service = getMultiAdapter((self.context, self.request), IOmniaOpenAIService)
         self.service = service
         headers = service._headers()
         headers["Content-Type"] = "application/json"
@@ -267,7 +265,9 @@ class OmniaOpenAIProxyView(BrowserView):
         owns_client = False
         try:
             client, owns_client, send_auth = self._get_upstream_client(timeout=120.0)
-            req = client.build_request("POST", url, headers=headers, json=body, timeout=120.0)
+            req = client.build_request(
+                "POST", url, headers=headers, json=body, timeout=120.0
+            )
             upstream = client.send(req, stream=True, auth=send_auth)
             upstream.raise_for_status()
             return SSEStreamIterator(client, upstream, owns_client=owns_client)
@@ -301,9 +301,13 @@ class OmniaOpenAIProxyView(BrowserView):
         try:
             if self.service._use_oauth():
                 client = oauth.get_oauth_client()
-                resp = client.request("POST", url, headers=headers, json=body, timeout=60.0)
+                resp = client.request(
+                    "POST", url, headers=headers, json=body, timeout=60.0
+                )
             else:
-                resp = httpx2.request("POST", url, headers=headers, json=body, timeout=60.0)
+                resp = httpx2.request(
+                    "POST", url, headers=headers, json=body, timeout=60.0
+                )
             self.request.response.setStatus(resp.status_code)
             return resp.text
         except httpx2.HTTPStatusError as exc:

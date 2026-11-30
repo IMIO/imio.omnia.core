@@ -1,10 +1,14 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <rolemap>
   <permissions>
-    <permission name="imio.omnia.core: Access Omnia API proxy" acquire="False">
+    <permission acquire="False"
+                name="imio.omnia.core: Access Omnia API proxy"
+    >
       <role name="Authenticated" />
     </permission>
-    <permission name="imio.omnia.core: Access Omnia OpenAI proxy" acquire="False">
+    <permission acquire="False"
+                name="imio.omnia.core: Access Omnia OpenAI proxy"
+    >
       <role name="Authenticated" />
     </permission>
   </permissions>

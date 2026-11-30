@@ -72,6 +72,12 @@ Changelog
 - Add ``test_plone62.cfg`` and ``requirements-6.2.txt`` to test on Plone 6.2.
   [boulch]
 
+- DELIBE-321: Add ``ocr_markdown`` and ``ocr_extractions`` to
+  ``IOmniaCoreAPIService`` (Omnia Core OCR endpoints), with a default timeout
+  of 330 seconds, and an optional per-call ``timeout`` to ``send``. The audit
+  log ``input_len`` now includes the size of uploaded files.
+  [aduchene]
+
 
 1.3 (2026-10-09)
 ----------------

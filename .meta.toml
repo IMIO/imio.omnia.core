@@ -48,3 +48,13 @@ test_environment_variables = """
 test_deps_additional = """
     imio.helpers @ git+https://github.com/IMIO/imio.helpers.git@plone62
 """
+# plone/meta's shared workflows (circular, coverage...) run tox on Python 3.11,
+# and the tox environments without a pyXY factor take tox's own Python, which
+# python_requires (>=3.12) refuses: give them 3.12. The pyXY-ploneXY
+# environments keep the Python their factor gives.
+config_lines = """
+ignore_base_python_conflict = true
+"""
+testenv_options = """
+base_python = python3.12
+"""

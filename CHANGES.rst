@@ -5,6 +5,12 @@ Changelog
 1.4 (unreleased)
 ----------------
 
+- Run the plone.meta ``circular`` and ``coverage`` GitHub jobs on Python 3.12.
+  The shared workflows run tox on Python 3.11, and the tox environments
+  without a ``pyXY`` factor took that Python, which ``python_requires``
+  (>=3.12) refuses.
+  [boulch]
+
 - Document the plone.meta tox environments in ``DEVELOP.rst``.
   [boulch]
 

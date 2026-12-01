@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-1.4 (unreleased)
+2.0 (2026-12-01)
 ----------------
 
 - Support Python 3.14: add its classifier and test Plone 6.2 on it.

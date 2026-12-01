@@ -5,7 +5,9 @@ Changelog
 2.1 (unreleased)
 ----------------
 
-- Nothing changed yet.
+- Fix deduce_metadata. API uses the file and file_url fields instead of 
+  image_file and image_url.
+  [boulch]
 
 
 2.0 (2026-12-01)
